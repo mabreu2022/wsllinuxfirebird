@@ -1,0 +1,11 @@
+# Arquivos locais de estado, logs e binarios baixados
+.install-state.json
+*.tmp*
+*.log
+*.bak
+*.wsl
+*.msi
+*.deb
+*.tar.gz
+*.vhdx
+lazarus-ubuntu.ico

@@ -1,0 +1,6 @@
+@echo off
+title Iniciando Ubuntu 26.04 LTS Desktop...
+echo Mantendo WSL2 ativo em segundo plano e iniciando XRDP...
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "if (-not (Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'wsl.exe' -and $_.CommandLine -match 'sleep infinity' })) { Start-Process -FilePath \"$env:SystemRoot\System32\wsl.exe\" -ArgumentList '-d Ubuntu-26.04 -- sleep infinity' -WindowStyle Hidden }"
+wsl.exe -d Ubuntu-26.04 -u root -- bash -c "systemctl is-active --quiet xrdp || systemctl start xrdp"
+start "" mstsc.exe "%~dp0Ubuntu-Desktop.rdp"
